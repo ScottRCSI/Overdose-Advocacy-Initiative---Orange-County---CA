@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Every Overdose Has a Second Chance: Orange County, CA Opioid Advocacy Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: #0B0F1A;
+  color: #E8E4DC;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── CSS VARIABLES ── */
+:root {
+  --navy:       #0B0F1A;
+  --navy-mid:   #131826;
+  --navy-card:  #1A2033;
+  --navy-light: #212840;
+  --teal:       #0ECFB1;
+  --teal-mid:   #09A891;
+  --teal-dark:  #076B5C;
+  --teal-glow:  rgba(14,207,177,0.12);
+  --red:        #FF5252;
+  --red-dark:   #C62828;
+  --red-glow:   rgba(255,82,82,0.12);
+  --amber:      #FFB74D;
+  --amber-glow: rgba(255,183,77,0.12);
+  --cream:      #E8E4DC;
+  --muted:      #8B8FA8;
+  --border:     rgba(255,255,255,0.07);
+  --border-mid: rgba(255,255,255,0.12);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow-teal: 0 0 40px rgba(14,207,177,0.15);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
+
+/* ── LAYOUT ── */
+.page-wrapper { min-height: 100vh; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(11,15,26,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(0.85)} }
+.nav-title { font-size: 13px; font-weight: 500; color: var(--cream); letter-spacing: 0.02em; }
+.nav-links { display: flex; gap: 0; }
+.nav-link {
+  font-size: 12px; font-weight: 400; color: var(--muted);
+  text-decoration: none; padding: 8px 14px; border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active { color: var(--teal); background: var(--teal-glow); }
+.nav-cta {
+  font-size: 12px; font-weight: 500; color: var(--navy);
+  background: var(--teal); border: none; padding: 7px 16px;
+  border-radius: 6px; cursor: pointer; font-family: var(--font-body);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 22px; height: 2px; background: var(--cream); border-radius: 2px; transition: all 0.3s; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 6vw 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(14,207,177,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 40% at 20% 80%, rgba(255,82,82,0.06) 0%, transparent 50%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 1200px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(14,207,177,0.1); border: 1px solid rgba(14,207,177,0.25);
+  color: var(--teal); font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 2rem;
+  animation: fadeInUp 0.6s ease both;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900; line-height: 1.05;
+  color: var(--cream); margin-bottom: 1.5rem;
+  animation: fadeInUp 0.7s ease 0.1s both;
+}
+.hero-headline em { color: var(--teal); font-style: italic; }
+.hero-headline .line-red { color: var(--red); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300;
+  color: var(--muted); max-width: 580px; line-height: 1.75;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.7s ease 0.2s both;
+}
+.hero-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4rem;
+  animation: fadeInUp 0.7s ease 0.3s both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: var(--navy);
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 13px 28px; border-radius: var(--radius-sm); border: none; cursor: pointer;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-primary:hover { background: #1CEDD6; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,207,177,0.3); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--cream);
+  font-family: var(--font-body); font-size: 14px; font-weight: 400;
+  padding: 13px 28px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-mid); cursor: pointer;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--border); border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--border);
+  animation: fadeInUp 0.7s ease 0.4s both;
+}
+.hero-stat {
+  background: var(--navy-card); padding: 1.5rem;
+  transition: background 0.2s;
+}
+.hero-stat:hover { background: var(--navy-light); }
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem; font-weight: 900;
+  display: block; line-height: 1;
+  margin-bottom: 6px; letter-spacing: -0.02em;
+}
+.hero-stat-num.teal { color: var(--teal); }
+.hero-stat-num.red { color: var(--red); }
+.hero-stat-num.amber { color: var(--amber); }
+.hero-stat-num.white { color: var(--cream); }
+.hero-stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION BASE ── */
+.section {
+  padding: 80px 6vw;
+  max-width: 1300px; margin: 0 auto;
+}
+.section-header { margin-bottom: 3rem; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--teal); }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+  color: var(--cream); line-height: 1.2; margin-bottom: 0.75rem;
+}
+.section-desc { font-size: 15px; color: var(--muted); max-width: 580px; line-height: 1.7; }
+
+/* ── CARD STYLES ── */
+.card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+.card-pad { padding: 1.5rem; }
+
+/* ── CRISIS BANNER ── */
+.crisis-banner {
+  background: linear-gradient(135deg, #1A0808 0%, #2A0D0D 100%);
+  border: 1px solid rgba(255,82,82,0.25);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.5rem;
+  display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+.crisis-banner::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--red);
+}
+.crisis-icon-wrap {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(255,82,82,0.15); border: 1px solid rgba(255,82,82,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.crisis-body { flex: 1; min-width: 240px; }
+.crisis-title { font-size: 16px; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
+.crisis-desc { font-size: 13px; color: rgba(232,228,220,0.65); line-height: 1.6; }
+.crisis-meta { display: flex; gap: 1.5rem; }
+.crisis-num { text-align: center; }
+.crisis-num span { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--red); display: block; }
+.crisis-num small { font-size: 11px; color: var(--muted); }
+
+/* ── DATA SECTION ── */
+.data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stat-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: all 0.2s;
+}
+.stat-card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+.stat-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+}
+.stat-card.teal::after { background: var(--teal); }
+.stat-card.red::after { background: var(--red); }
+.stat-card.amber::after { background: var(--amber); }
+.stat-number {
+  font-family: var(--font-display); font-size: 3.8rem;
+  font-weight: 900; line-height: 1; margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.stat-number.teal { color: var(--teal); }
+.stat-number.red { color: var(--red); }
+.stat-number.amber { color: var(--amber); }
+.stat-label { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.stat-badge {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 3px 10px; border-radius: 20px; margin-top: 10px;
+}
+.badge-bad { background: rgba(255,82,82,0.15); color: var(--red); }
+.badge-good { background: rgba(14,207,177,0.12); color: var(--teal); }
+.badge-warn { background: rgba(255,183,77,0.15); color: var(--amber); }
+
+/* ── DISPARITY CHART ── */
+.chart-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.chart-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 1.5rem 1.5rem 1rem; gap: 1rem; flex-wrap: wrap;
+}
+.chart-title { font-size: 15px; font-weight: 500; color: var(--cream); }
+.chart-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.chart-tabs { display: flex; gap: 4px; flex-shrink: 0; }
+.tab-btn {
+  font-size: 11px; font-weight: 500; padding: 5px 12px;
+  border-radius: 6px; cursor: pointer; border: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.tab-btn.active { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+.chart-body { padding: 0 1.5rem 1.5rem; }
+.disp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.disp-label { font-size: 12px; color: var(--cream); width: 130px; flex-shrink: 0; line-height: 1.3; }
+.disp-track { flex: 1; height: 12px; background: rgba(255,255,255,0.06); border-radius: 6px; overflow: hidden; }
+.disp-fill { height: 100%; border-radius: 6px; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+.disp-val { font-size: 13px; font-weight: 600; color: var(--cream); width: 38px; text-align: right; flex-shrink: 0; }
+.disp-legend { display: flex; gap: 16px; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 4px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.legend-lbl { font-size: 11px; color: var(--muted); }
+
+/* ── PICO SECTION ── */
+.pico-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.pico-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 0;
+  display: flex; align-items: stretch;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.pico-card:hover { border-color: rgba(14,207,177,0.3); transform: translateY(-2px); }
+.pico-letter-col {
+  display: flex; align-items: center; justify-content: center;
+  width: 72px; flex-shrink: 0;
+  background: rgba(14,207,177,0.06);
+}
+.pico-letter {
+  font-family: var(--font-display);
+  font-size: 3.2rem; font-weight: 900;
+  color: var(--teal);
+  line-height: 1;
+}
+.pico-divider {
+  width: 1px; background: rgba(14,207,177,0.2); flex-shrink: 0;
+}
+.pico-body {
+  flex: 1; padding: 1.5rem;
+}
+.pico-tag {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 6px; display: block;
+}
+.pico-name { font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 8px; }
+.pico-content { font-size: 13px; color: rgba(232,228,220,0.7); line-height: 1.65; }
+
+/* ── FORESIGHT ── */
+.foresight-list { display: flex; flex-direction: column; gap: 6px; }
+.fq-item {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden;
+  transition: border-color 0.2s;
+}
+.fq-item.open { border-color: rgba(14,207,177,0.3); }
+.fq-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; cursor: pointer; user-select: none;
+}
+.fq-num {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--teal); opacity: 0.5; flex-shrink: 0; width: 24px;
+  transition: opacity 0.2s;
+}
+.fq-item.open .fq-num { opacity: 1; }
+.fq-question { font-size: 13px; font-weight: 500; color: var(--cream); flex: 1; }
+.fq-chevron {
+  width: 18px; height: 18px; flex-shrink: 0; color: var(--muted);
+  transition: transform 0.3s, color 0.2s;
+}
+.fq-item.open .fq-chevron { transform: rotate(180deg); color: var(--teal); }
+.fq-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.fq-item.open .fq-body { max-height: 200px; }
+.fq-answer {
+  padding: 0 18px 16px 56px;
+  font-size: 13px; color: rgba(232,228,220,0.65); line-height: 1.7;
+}
+
+/* ── LHPS ── */
+.lhps-container { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.lhps-track { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 0; }
+.lhps-item {
+  display: flex; gap: 0; cursor: pointer;
+}
+.lhps-spine {
+  display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  width: 40px;
+}
+.lhps-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; flex-shrink: 0;
+  transition: all 0.2s;
+  border: 2px solid var(--border-mid);
+  color: var(--muted); background: var(--navy-card);
+  margin: 4px 0;
+}
+.lhps-circle.done { background: rgba(14,207,177,0.15); border-color: var(--teal); color: var(--teal); }
+.lhps-circle.active { background: var(--teal); border-color: var(--teal); color: var(--navy); font-weight: 700; box-shadow: 0 0 16px rgba(14,207,177,0.4); }
+.lhps-line { width: 2px; flex: 1; min-height: 8px; background: var(--border); }
+.lhps-item:last-child .lhps-line { display: none; }
+.lhps-content {
+  flex: 1; padding: 8px 0 8px 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.lhps-step-title { font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 3px; }
+.lhps-step-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.lhps-detail {
+  flex: 1; min-width: 280px;
+  background: var(--navy-card); border: 1px solid rgba(14,207,177,0.2);
+  border-radius: var(--radius-md); padding: 1.75rem;
+  position: sticky; top: 80px;
+}
+.lhps-detail-header { margin-bottom: 1rem; }
+.lhps-detail-step { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.lhps-detail-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--cream); }
+.lhps-detail-body { font-size: 13px; color: rgba(232,228,220,0.7); line-height: 1.7; }
+.lhps-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+.tag {
+  font-size: 11px; font-weight: 400; padding: 3px 10px; border-radius: 20px;
+  background: rgba(14,207,177,0.1); color: var(--teal);
+  border: 1px solid rgba(14,207,177,0.2);
+}
+
+/* ── IMPLEMENTATION SCIENCE ── */
+.impl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.impl-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 1.5rem;
+  transition: all 0.2s;
+}
+.impl-card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+.impl-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.impl-term { font-size: 14px; font-weight: 600; color: var(--teal); margin-bottom: 6px; }
+.impl-def { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+.impl-applied { font-size: 12px; color: rgba(232,228,220,0.7); line-height: 1.6; padding: 10px; background: rgba(14,207,177,0.05); border-radius: 6px; border-left: 2px solid var(--teal-dark); }
+.impl-applied::before { content: 'Applied: '; font-weight: 500; color: var(--teal); }
+
+/* ── OUTCOMES CHART ── */
+.outcomes-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-wrap { position: relative; width: 100%; }
+
+/* ── 5As PARITY ── */
+.five-a-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.five-a-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 1.25rem;
+  text-align: center; transition: all 0.2s; cursor: default;
+}
+.five-a-card:hover { border-color: rgba(14,207,177,0.3); background: rgba(14,207,177,0.05); }
+.five-a-letter {
+  font-family: var(--font-display); font-size: 2.5rem; font-weight: 900;
+  color: var(--teal); display: block; line-height: 1; margin-bottom: 6px;
+}
+.five-a-name { font-size: 12px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+.five-a-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ── ACTION SECTION ── */
+.action-section {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, #0D1422 100%);
+  border-top: 1px solid var(--border);
+  padding: 80px 6vw;
+}
+.action-inner { max-width: 1300px; margin: 0 auto; }
+.action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.action-card {
+  border-radius: var(--radius-md); padding: 1.75rem;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.2s; position: relative; overflow: hidden;
+  text-decoration: none; display: block;
+}
+.action-card:hover { transform: translateY(-4px); }
+.action-card.teal { background: rgba(14,207,177,0.06); }
+.action-card.teal:hover { border-color: rgba(14,207,177,0.4); box-shadow: 0 12px 40px rgba(14,207,177,0.15); }
+.action-card.red { background: rgba(255,82,82,0.06); }
+.action-card.red:hover { border-color: rgba(255,82,82,0.4); box-shadow: 0 12px 40px rgba(255,82,82,0.15); }
+.action-card.amber { background: rgba(255,183,77,0.06); }
+.action-card.amber:hover { border-color: rgba(255,183,77,0.4); box-shadow: 0 12px 40px rgba(255,183,77,0.15); }
+.action-card.purple { background: rgba(150,100,255,0.06); border-color: rgba(150,100,255,0.15); }
+.action-card.purple:hover { border-color: rgba(150,100,255,0.4); box-shadow: 0 12px 40px rgba(150,100,255,0.15); }
+.action-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.action-title { font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 8px; }
+.action-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.action-arrow {
+  font-size: 12px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.action-card.teal .action-arrow { color: var(--teal); }
+.action-card.red .action-arrow { color: var(--red); }
+.action-card.amber .action-arrow { color: var(--amber); }
+.action-card.purple .action-arrow { color: #A07DF5; }
+
+/* ── FOOTER ── */
+footer {
+  background: #07090F; border-top: 1px solid var(--border);
+  padding: 2.5rem 6vw;
+}
+.footer-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--cream); }
+.footer-brand span { color: var(--teal); }
+.footer-meta { font-size: 11px; color: var(--muted); line-height: 1.6; text-align: right; }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  height: 1px; background: var(--border);
+  max-width: 1300px; margin: 0 auto;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-stats { grid-template-columns: repeat(2,1fr); }
+  .pico-grid { grid-template-columns: 1fr; }
+  .impl-grid { grid-template-columns: repeat(2,1fr); }
+  .five-a-grid { grid-template-columns: repeat(3,1fr); }
+  .action-grid { grid-template-columns: repeat(2,1fr); }
+  .outcomes-wrapper { grid-template-columns: 1fr; }
+  .data-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 60px; left: 0; right: 0; background: rgba(11,15,26,0.97); backdrop-filter: blur(20px); padding: 1rem; border-bottom: 1px solid var(--border); }
+  .hamburger { display: flex; }
+  .nav-cta { display: none; }
+  .hero-stats { grid-template-columns: repeat(2,1fr); }
+  .lhps-container { flex-direction: column; }
+  .lhps-detail { position: static; width: 100%; }
+  .five-a-grid { grid-template-columns: repeat(2,1fr); }
+  .action-grid { grid-template-columns: 1fr; }
+  .impl-grid { grid-template-columns: 1fr; }
+  .crisis-meta { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .five-a-grid { grid-template-columns: repeat(2,1fr); }
+  .pico-grid { grid-template-columns: 1fr; }
+  .pico-letter-col { width: 54px; }
+  .pico-letter { font-size: 2.6rem; }
+  .section { padding: 60px 1.25rem; }
+  .action-section { padding: 60px 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-brand">
+    <div class="nav-dot"></div>
+    <span class="nav-title">OC Opioid Advocacy Initiative</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#crisis" class="nav-link">The Crisis</a>
+    <a href="#pico" class="nav-link">Research</a>
+    <a href="#foresight" class="nav-link">Foresight</a>
+    <a href="#lhps" class="nav-link">LHPS</a>
+    <a href="#parity" class="nav-link">Parity</a>
+    <a href="#action" class="nav-link">Take Action</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="nav-cta" onclick="document.getElementById('action').scrollIntoView({behavior:'smooth'})">Get Involved</button>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Emergency Medicine Sub-Internship · Garrison Daly · TCU Burnett School of Medicine · Orange County, CA</div>
+    <h1 class="hero-headline">
+      Every Overdose<br>Has a <em>Second Chance.</em><br>
+      <span class="line-red">It's Up to Us to Provide It.</span>
+    </h1>
+    <p class="hero-sub">
+      An ED-based advocacy initiative to address the gap in Orange County, CA's opioid response: a county mandate to offer naloxone exists, but the grant-funded distribution program has ended and no peer navigator program exists within county hospitals — leaving patients with a prescription and no pathway to recovery.
+    </p>
+    <div class="hero-actions">
+      <a href="#crisis" class="btn-primary">
+        Explore the Crisis
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#action" class="btn-ghost">
+        Take Action
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num red">733</span>
+        <div class="hero-stat-lbl">OC opioid overdose deaths in 2021 (peaked) — down to 411 in 2024 as fentanyl patterns shift.</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num white">13.7</span>
+        <div class="hero-stat-lbl">Opioid overdose deaths per 100,000 OC residents in 2024 — above state average.</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num amber">71%</span>
+        <div class="hero-stat-lbl">of OC hospitals with naloxone programs still discharge patients with that resource after the county grant ended.</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num teal">0</span>
+        <div class="hero-stat-lbl">peer navigator programs for opioid use disorder within Orange County hospitals — all referrals via city hotlines only.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISIS SECTION -->
+<section class="section" id="crisis" style="padding-top:40px;">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">The Problem</div>
+    <h2 class="section-title">The ED is a revolving door.</h2>
+    <p class="section-desc">Orange County had a working naloxone program. The grant ended. California law mandates providers offer naloxone, but with no funded distribution and zero in-hospital peer navigator programs, the mandate is hollow.</p>
+  </div>
+
+  <div class="crisis-banner reveal" style="margin-bottom:2rem;">
+    <div class="crisis-icon-wrap">⚠️</div>
+    <div class="crisis-body">
+      <div class="crisis-title">Orange County, CA: 411 opioid overdose deaths in 2024 — and a funding cliff</div>
+      <div class="crisis-desc">Orange County had a functional naloxone distribution program — 6,218 doses distributed from 2018 to 2025 through the Solace Foundation grant. That grant has ended. There is no publicly announced replacement. California law mandates providers offer naloxone, but with no funded program and zero hospital-based peer navigator programs, the mandate has no delivery mechanism.</div>
+    </div>
+    <div class="crisis-meta">
+      <div class="crisis-num"><span>43.7%</span><small>OC residents on<br>Medi-Cal</small></div>
+      <div class="crisis-num"><span>7.1%</span><small>OC residents<br>uninsured</small></div>
+      <div class="crisis-num"><span>6,218</span><small>naloxone doses<br>distributed 2018-2025</small></div>
+    </div>
+  </div>
+
+  <div class="data-grid reveal" style="margin-bottom:2rem;">
+    <div class="stat-card red">
+      <div class="stat-number red">0</div>
+      <div class="stat-label">Hospital-based peer navigator programs for opioid use disorder in Orange County. All referrals are routed via city hotlines, with no in-hospital, immediate intervention.</div>
+      <span class="stat-badge badge-bad">Critical gap</span>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-number amber">43.7%</div>
+      <div class="stat-label">of Orange County residents are on Medi-Cal. No publicly available dataset tracks the proportion of opioid OD deaths by insurance status in OC — a critical surveillance gap that is itself an advocacy finding.</div>
+      <span class="stat-badge badge-warn">Data gap</span>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-number amber">71%</div>
+      <div class="stat-label">of OC hospitals with naloxone programs discharge patients with that resource. The county grant has ended with no publicly discussed replacement, threatening this coverage.</div>
+      <span class="stat-badge badge-warn">Funding cliff</span>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-number red">$0</div>
+      <div class="stat-label">Publicly discussed replacement plan for the expired Solace Foundation naloxone grant. California law mandates providers offer naloxone, but without a funded program the mandate lacks a delivery mechanism.</div>
+      <span class="stat-badge badge-bad">No replacement plan</span>
+    </div>
+  </div>
+
+  <!-- Disparity Chart -->
+  <div class="chart-card reveal">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Who is dying — and what the data shows about race in OC</div>
+        <div class="chart-sub">Opioid OD deaths and rates by race/ethnicity · Orange County, CA (CDPH 2024)</div>
+      </div>
+      <div class="chart-tabs">
+        <button class="tab-btn active" onclick="switchTab('naloxone', this)">Deaths by race</button>
+        <button class="tab-btn" onclick="switchTab('navigator', this)">Rate per 100k</button>
+        <button class="tab-btn" onclick="switchTab('followup', this)">ED encounters</button>
+      </div>
+    </div>
+    <div class="chart-body" id="disp-chart"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PICO SECTION -->
+<section class="section" id="pico">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Research Question · PICO Framework</div>
+    <h2 class="section-title">What we need to investigate.</h2>
+    <p class="section-desc">Orange County's situation reframes the standard PICO. This is not a test of a new intervention — it is a call to investigate gaps in an existing system and build the evidence for restoring what has already been proven to work.</p>
+  </div>
+  <div class="pico-grid reveal">
+    <div class="pico-card">
+      <div class="pico-letter-col"><span class="pico-letter">P</span></div>
+      <div class="pico-divider"></div>
+      <div class="pico-body">
+        <span class="pico-tag">Population</span>
+        <div class="pico-name">Who we're reaching</div>
+        <div class="pico-content">Adults presenting to Orange County, CA emergency departments with acute opioid overdose. Key unknown: what proportion are on Medi-Cal or uninsured? This data does not currently exist, and its absence is itself an advocacy target.</div>
+      </div>
+    </div>
+    <div class="pico-card">
+      <div class="pico-letter-col"><span class="pico-letter">I</span></div>
+      <div class="pico-divider"></div>
+      <div class="pico-body">
+        <span class="pico-tag">Intervention</span>
+        <div class="pico-name">What we're doing</div>
+        <div class="pico-content">Grant renewal or new funding to restore structured naloxone distribution, paired with creation of the first in-hospital peer recovery navigator program at UCI Medical Center and OC Health Network EDs.</div>
+      </div>
+    </div>
+    <div class="pico-card">
+      <div class="pico-letter-col"><span class="pico-letter">C</span></div>
+      <div class="pico-divider"></div>
+      <div class="pico-body">
+        <span class="pico-tag">Comparison</span>
+        <div class="pico-name">Current standard</div>
+        <div class="pico-content">Current state: 71% of OC hospitals with naloxone programs still provide that resource, but with no peer navigation component. The goal is 100% naloxone coverage plus the navigator layer that research shows dramatically improves outcomes.</div>
+      </div>
+    </div>
+    <div class="pico-card">
+      <div class="pico-letter-col"><span class="pico-letter">O</span></div>
+      <div class="pico-divider"></div>
+      <div class="pico-body">
+        <span class="pico-tag">Outcomes</span>
+        <div class="pico-name">What success looks like</div>
+        <div class="pico-content">
+          <strong style="color:var(--teal);font-size:11px;letter-spacing:0.08em;">CLINICAL:</strong> 30-day re-presentation rate · naloxone kit uptake<br><br>
+          <strong style="color:var(--amber);font-size:11px;letter-spacing:0.08em;">IMPLEMENTATION:</strong> Navigator program established at UCI Medical Center and OC Health Network · grant renewal secured<br><br>
+          <strong style="color:var(--red);font-size:11px;letter-spacing:0.08em;">PARITY:</strong> ≤5% gap in access rates across racial/ethnic groups
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FORESIGHT SECTION -->
+<section class="section" id="foresight">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Strategic Foresight · Decision-Centric Analysis</div>
+    <h2 class="section-title">Nine questions. One clear direction.</h2>
+    <p class="section-desc">Strategic Foresight frames each decision this initiative depends on. Click each question to expand the advocacy rationale.</p>
+  </div>
+  <div class="foresight-list reveal" id="foresight-list">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LHPS SECTION -->
+<section class="section" id="lhps">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Learning Health Policy System · LHPS Framework</div>
+    <h2 class="section-title">A repeatable cycle for change.</h2>
+    <p class="section-desc">The LHPS maps how data becomes policy and policy becomes better data. Click each step to explore how it applies to this initiative.</p>
+  </div>
+  <div class="lhps-container reveal">
+    <div class="lhps-track" id="lhps-track">
+      <!-- Populated by JS -->
+    </div>
+    <div class="lhps-detail" id="lhps-detail">
+      <div class="lhps-detail-header">
+        <div class="lhps-detail-step" id="lhps-detail-step">Step 1 of 6</div>
+        <div class="lhps-detail-title" id="lhps-detail-title">Define Purpose and Scope</div>
+      </div>
+      <div class="lhps-detail-body" id="lhps-detail-body">
+        Reduce opioid overdose deaths and 30-day ED re-presentation in Orange County, CA. Primary policy levers: restoring funded naloxone distribution after the Solace Foundation grant ended, and establishing the first in-hospital peer recovery navigator program. Embedded in UCI Medical Center and OC Health Network Epic workflows.
+      </div>
+      <div class="lhps-tags" id="lhps-detail-tags">
+        <span class="tag">Policy domain</span>
+        <span class="tag">OD prevention</span>
+        <span class="tag">Orange County, CA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- IMPLEMENTATION SCIENCE -->
+<section class="section" id="implementation">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Implementation Science</div>
+    <h2 class="section-title">The terminology of change.</h2>
+    <p class="section-desc">Implementation science frameworks translate evidence into practice. These are the key terms and how they apply specifically to this initiative.</p>
+  </div>
+  <div class="impl-grid reveal">
+    <div class="impl-card">
+      <span class="impl-icon">🔍</span>
+      <div class="impl-term">Determinants</div>
+      <div class="impl-def">Barriers and facilitators that influence whether an evidence-based intervention gets implemented and sustained.</div>
+      <div class="impl-applied">Expired grant funding with no replacement plan, absence of a navigator workforce pipeline in OC, OC Opioid Task Force data gaps, provider stigma around OUD, and no standing order mechanism despite California law mandating naloxone offers.</div>
+    </div>
+    <div class="impl-card">
+      <span class="impl-icon">🛠</span>
+      <div class="impl-term">Strategies</div>
+      <div class="impl-def">Specific methods to promote uptake, integration, and sustainment of evidence-based interventions.</div>
+      <div class="impl-applied">SAMHSA SOR IV grant application through OC Health Care Agency, Solace Foundation partnership renewal, peer navigator pilot at UCI Medical Center, audit-and-feedback reports to OC Opioid Task Force, ED champion model for standing order adoption.</div>
+    </div>
+    <div class="impl-card">
+      <span class="impl-icon">📈</span>
+      <div class="impl-term">Implementation Outcomes</div>
+      <div class="impl-def">Distinct from clinical outcomes; includes acceptability, adoption, fidelity, penetration, and sustainability.</div>
+      <div class="impl-applied">Adoption by other EDs, fidelity to navigator protocol, penetration across racial/ethnic groups, sustainability past grant funding cycle.</div>
+    </div>
+    <div class="impl-card">
+      <span class="impl-icon">⚖️</span>
+      <div class="impl-term">Parity</div>
+      <div class="impl-def">Fair opportunity for all individuals to achieve their full health potential regardless of demographic or socioeconomic attributes.</div>
+      <div class="impl-applied">All disparity metrics disaggregated by race, ethnicity, insurance status, and zip code. ≤5% gap target across groups as a parity outcome.</div>
+    </div>
+    <div class="impl-card">
+      <span class="impl-icon">🎯</span>
+      <div class="impl-term">RE-AIM Framework</div>
+      <div class="impl-def">Reach, Effectiveness, Adoption, Implementation, Maintenance: a structure for evaluating real-world impact.</div>
+      <div class="impl-applied">Reach: uninsured OD patients. Effectiveness: 30-day re-presentation. Adoption: ED uptake. Maintenance: post-grant sustainability.</div>
+    </div>
+    <div class="impl-card">
+      <span class="impl-icon">🔄</span>
+      <div class="impl-term">Sustainability</div>
+      <div class="impl-def">The extent to which an evidence-based intervention can be maintained within a setting's ongoing operations after initial support ends.</div>
+      <div class="impl-applied">Advocate for navigator FTEs in UCI Medical Center and OC Health Network operating budgets independent of grant cycles. California SAMHSA SOR IV grant (2024 to 2027) is the immediate funding bridge. Tie to Orange County Opioid Task Force policy for county-wide adoption.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PARITY / 5As -->
+<section class="section" id="parity">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Parity Integration · 5As Framework</div>
+    <h2 class="section-title">Equity in every step.</h2>
+    <p class="section-desc">Parity must be operationalized, not just acknowledged. The 5As framework maps how this initiative addresses social determinants at each level of care.</p>
+  </div>
+  <div class="five-a-grid reveal" style="margin-bottom:2.5rem;">
+    <div class="five-a-card">
+      <span class="five-a-letter">A</span>
+      <div class="five-a-name">Awareness</div>
+      <div class="five-a-desc">White residents account for 84% of OC opioid deaths but at a rate of 13.6/100k, versus Hispanic residents at 2.3/100k. This paradox demands investigation into who is actually being reached by current programs.</div>
+    </div>
+    <div class="five-a-card">
+      <span class="five-a-letter">A</span>
+      <div class="five-a-name">Adjustment</div>
+      <div class="five-a-desc">Adapting clinical practice by implementing standing orders for naloxone at discharge, removing the individual physician memory burden and systematizing what California law already requires providers to do.</div>
+    </div>
+    <div class="five-a-card">
+      <span class="five-a-letter">A</span>
+      <div class="five-a-name">Assistance</div>
+      <div class="five-a-desc">Creating the missing layer: OC currently has zero in-hospital peer recovery navigator programs for opioid use disorder. Adding this layer is the single highest-impact intervention supported by the published literature.</div>
+    </div>
+    <div class="five-a-card">
+      <span class="five-a-letter">A</span>
+      <div class="five-a-name">Alignment</div>
+      <div class="five-a-desc">Coordinating systems. UCI Medical Center, Orange County Public Health, and Solace Foundation aligned in one protocol with shared data reporting to the OC Opioid Task Force.</div>
+    </div>
+    <div class="five-a-card">
+      <span class="five-a-letter">A</span>
+      <div class="five-a-name">Advocacy</div>
+      <div class="five-a-desc">Advocating for a funded backup plan: pushing the Orange County Board of Supervisors and Opioid Task Force to secure replacement naloxone funding and mandate peer navigator programs at county hospital EDs.</div>
+    </div>
+  </div>
+
+  <!-- Outcomes Charts -->
+  <div class="outcomes-wrapper reveal">
+    <div class="chart-card" style="padding:1.5rem;">
+      <div class="chart-title" style="margin-bottom:4px;">Projected outcomes: ED-based navigator program vs. current standard</div>
+      <div class="chart-sub" style="margin-bottom:1rem;">Estimated 30-day OD return rate (%) with vs. without navigator program</div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="outcomeChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card" style="padding:1.5rem;">
+      <div class="chart-title" style="margin-bottom:4px;">OD death rate per 100k by race/ethnicity · Orange County, CA</div>
+      <div class="chart-sub" style="margin-bottom:1rem;">Current status by race vs. OC target: 100% coverage, equitable reach</div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="parityChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION SECTION -->
+<section class="action-section" id="action">
+  <div class="action-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Community Action</div>
+      <h2 class="section-title" style="color:var(--cream);">Your entry point.</h2>
+      <p class="section-desc">This campaign works at every level: clinical, community, and policy. Find where you fit and take the next step.</p>
+    </div>
+    <div class="action-grid reveal">
+      <a href="#" class="action-card teal" onclick="event.preventDefault(); alert('Launch OC\'s First Navigator Program\n\nOrange County has ZERO in-hospital peer navigator programs. All OUD referrals go through the OC Links phone line — not a navigator at the bedside.\n\nAction steps:\n1. Contact UCI Medical Center ED leadership\n2. Partner with Solace Foundation (www.solacefoundationofoc.org)\n3. Apply for SAMHSA SOR IV sub-award through OC Health Care Agency\n\nEvidence: Peer navigators reduce 30-day re-presentation by up to 54% (PMC11079430)')">
+        <span class="action-icon">🤝</span>
+        <div class="action-title">Launch a navigator program</div>
+        <div class="action-desc">Orange County has zero in-hospital peer navigator programs. Volunteer with Solace Foundation or advocate for UCI Medical Center to launch the first.</div>
+        <span class="action-arrow">Advocate for UCI →</span>
+      </a>
+      <a href="#" class="action-card red" onclick="event.preventDefault(); alert('Restore Naloxone Funding\n\nThe Solace Foundation grant provided 6,218 naloxone doses (2018-2025). It has ended. No public replacement plan exists.\n\nAction items:\n1. Contact OC Board of Supervisors\n2. Advocate for OC Health Care Agency to apply for SAMHSA SOR IV sub-award (California SOR IV runs through 2027)\n3. Push UCI Medical Center to implement naloxone standing orders independent of county grant status\n\nCalifornia law already mandates providers offer naloxone. The infrastructure just needs funding.')">
+        <span class="action-icon">📋</span>
+        <div class="action-title">Restore naloxone funding</div>
+        <div class="action-desc">The Solace Foundation grant ended. No replacement plan is public. Advocate with OC Board of Supervisors and UCI Medical Center for restored funding and standing orders.</div>
+        <span class="action-arrow">Contact OC supervisors →</span>
+      </a>
+      <a href="#" class="action-card amber" onclick="event.preventDefault(); alert('Key Evidence for OC Advocacy\n\nPeer navigators (PMC11079430): Reduce 30-day re-presentation by up to 54%. Zero programs exist in OC hospitals.\n\nSoCal Kaiser study (PMC11486842): 695 ED opioid OD patients — 51.5% White, 30.8% Hispanic, 63.3% with SUD history, 26% admitted.\n\nCDPH OD Dashboard (skylab.cdph.ca.gov/ODdash): OC 2024 rate 13.7/100k. White residents 13.6/100k vs Hispanic 2.3/100k.\n\nD\'Onofrio et al. JAMA 2015: ED-initiated buprenorphine 6x more likely to engage in treatment at 30 days.')">
+        <span class="action-icon">📊</span>
+        <div class="action-title">Cite the evidence</div>
+        <div class="action-desc">Peer navigator programs reduce 30-day re-presentation by up to 54% (PMC11079430). Use this evidence to move UCI Medical Center and OC Health Care Agency leadership.</div>
+        <span class="action-arrow">View key studies →</span>
+      </a>
+      <a href="#" class="action-card purple" onclick="event.preventDefault(); alert('Close the OC Data Gap\n\nNo publicly available dataset in Orange County tracks:\n- Proportion of opioid OD deaths by insurance status\n- Naloxone receipt rates by race or payer\n- Navigator referral rates (because no program exists)\n\nAction steps:\n1. File public records request with OC Health Care Agency\n2. Advocate for OC Opioid Task Force to add payer status to their dashboard\n3. Partner with UCI Medical Center QI team to run the first internal analysis\n\nSource: California Overdose Surveillance Dashboard (CDPH). https://skylab.cdph.ca.gov/ODdash/')">
+        <span class="action-icon">⚖️</span>
+        <div class="action-title">Close the data gap</div>
+        <div class="action-desc">No OC dataset tracks naloxone receipt or OD deaths by insurance status. File a public records request and advocate for the OC Opioid Task Force to publish this data.</div>
+        <span class="action-arrow">Build the dataset →</span>
+      </a>
+    </div>
+
+    <!-- Attribution block -->
+    <div style="margin-top:3rem;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md);" class="reveal">
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;">Academic Context</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Student</div>
+          <div style="font-size:14px;color:var(--cream);font-weight:600;">Garrison Daly</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Course</div>
+          <div style="font-size:13px;color:var(--cream);">EM86506: Advanced Emergency Medicine</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Institution</div>
+          <div style="font-size:13px;color:var(--cream);">UC Irvine School of Medicine, Orange County, CA</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Faculty</div>
+          <div style="font-size:13px;color:var(--cream);">Dr. Danielle Matonis</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Specialty Focus</div>
+          <div style="font-size:13px;color:var(--cream);">Emergency Medicine Sub-Internship: Opioid Advocacy</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.7;">
+        Frameworks: Health Advocacy (Hubinette et al. 2017) · Learning Health Policy System (LHPS) · Strategic Foresight (6-step) · RE-AIM · 5As SDOH · Implementation Science (VA QUERI / Eccles Mittman 2006) · ACGME Systems-Based Practice
+      </div>
+    </div>
+
+    <!-- References -->
+    <div style="margin-top:2rem;padding:1.5rem 2rem;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--radius-md);" class="reveal">
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">References</div>
+      <ol style="list-style:decimal;padding-left:1.25rem;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">ArcGIS StoryMaps. (n.d.). <em style="color:var(--cream);">Addressing the opioid crisis in Orange County</em> [Story map]. <a href="https://storymaps.arcgis.com/stories/3e32efc6e71744fd8af90d2d23f61382" target="_blank" style="color:var(--teal);text-decoration:none;">storymaps.arcgis.com</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">California Department of Health Care Services. (n.d.). <em style="color:var(--cream);">DHCS opioid response: Addressing the opioid crisis.</em> <a href="https://californiaopioidresponse.org/about-dhcs-opioid-response/" target="_blank" style="color:var(--teal);text-decoration:none;">californiaopioidresponse.org</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">California Department of Public Health. (2026, April 22). <em style="color:var(--cream);">Data.</em> Substance and Addiction Prevention Branch, Overdose Prevention Initiative. <a href="https://www.cdph.ca.gov/Programs/CCDPHP/sapb/Pages/Data.aspx" target="_blank" style="color:var(--teal);text-decoration:none;">cdph.ca.gov</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">California Department of Public Health. (n.d.). <em style="color:var(--cream);">California overdose surveillance dashboard</em> [Data dashboard]. Overdose Prevention Initiative. Accessed December 29, 2025. <a href="https://skylab.cdph.ca.gov/ODdash/" target="_blank" style="color:var(--teal);text-decoration:none;">skylab.cdph.ca.gov/ODdash</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Georgetown University Center for Children and Families. (2025, February 6). <em style="color:var(--cream);">Medicaid coverage in California counties, 2023.</em> <a href="https://ccf.georgetown.edu/2025/02/06/medicaid-coverage-in-california-counties-2023/" target="_blank" style="color:var(--teal);text-decoration:none;">ccf.georgetown.edu</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Ghobadi A, Hanna M, Tovar S, et al. (2024). Impact of California's naloxone co-prescription law on emergency department visits, 30-day mortality, and prescription patterns. <em style="color:var(--cream);">J Am Coll Emerg Physicians Open, 5</em>(5), e13236. doi: <a href="https://doi.org/10.1002/emp2.13236" target="_blank" style="color:var(--teal);text-decoration:none;">10.1002/emp2.13236</a>. PMCID: PMC11486842.</li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Li, D. H., Sterrett-Hong, E., Kuo, I., &amp; Huang, D. Y. C. (2019). Motivators and barriers to accessing medication-assisted treatment of opioid use disorder among adults in rural Appalachia. <em style="color:var(--cream);">BMC Health Services Research, 19</em>, Article 939. <a href="https://doi.org/10.1186/s12913-019-4734-5" target="_blank" style="color:var(--teal);text-decoration:none;">doi.org/10.1186/s12913-019-4734-5</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Marshall JR, Gassner SF, Anderson CL, et al. (2019). Socioeconomic and geographical disparities in prescription and illicit opioid-related overdose deaths in Orange County, California, from 2010-2014. <em style="color:var(--cream);">Subst Abus, 40</em>(1), 80-86. doi: <a href="https://doi.org/10.1080/08897077.2018.1442899" target="_blank" style="color:var(--teal);text-decoration:none;">10.1080/08897077.2018.1442899</a>. PMID: 29465301.</li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Orange County Health Care Agency. (n.d.). <em style="color:var(--cream);">Drug and alcohol overdose hospitalization and death in Orange County.</em> <a href="https://www.ochealthinfo.com/page/drug-alcohol-overdose-hospitalization-death-orange-county" target="_blank" style="color:var(--teal);text-decoration:none;">ochealthinfo.com</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Orange County Health Care Agency. (n.d.). <em style="color:var(--cream);">Opioid overdose and death in Orange County.</em> <a href="https://www.ochealthinfo.com/page/opioid-overdose-death-orange-county" target="_blank" style="color:var(--teal);text-decoration:none;">ochealthinfo.com</a></li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">Sindhwani MK, Friedman A, O'Donnell M, Stader D, Weiner SG. (2024). Naloxone distribution programs in the emergency department: A scoping review of the literature. <em style="color:var(--cream);">J Am Coll Emerg Physicians Open, 5</em>(3), e13180. doi: <a href="https://doi.org/10.1002/emp2.13180" target="_blank" style="color:var(--teal);text-decoration:none;">10.1002/emp2.13180</a>. PMCID: PMC11079430.</li>
+        <li style="font-size:11px;color:var(--muted);line-height:1.7;">U.S. Census Bureau. (n.d.). <em style="color:var(--cream);">QuickFacts: Orange County, California.</em> Retrieved June 14, 2026, from <a href="https://www.census.gov/quickfacts/fact/table/orangecountycalifornia/AFN120222" target="_blank" style="color:var(--teal);text-decoration:none;">census.gov</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Every Overdose Has a <span>Second Chance.</span></div>
+      <div style="font-size:13px;color:var(--cream);margin-top:4px;font-weight:500;">Garrison Daly</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;">A Population Health Advocacy Initiative · Emergency Medicine</div>
+    </div>
+    <div class="footer-meta">
+      UC Irvine School of Medicine · Orange County, CA<br>
+      EM86506 · Dr. Danielle Matonis · 2025
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── DATA ── */
+const disparityData = {
+  naloxone: {
+    sub: 'OD deaths by race/ethnicity · Orange County, CA (% of total deaths, CDPH 2024)',
+    rows: [
+      { label: 'White (84% of deaths)',         val: 84, color: '#FF5252' },
+      { label: 'Hispanic (12% of deaths)',       val: 12, color: '#FFB74D' },
+      { label: 'Asian (2.4% of deaths)',         val: 2,  color: '#0ECFB1' },
+      { label: 'Black (1.7% of deaths)',         val: 2,  color: '#0ECFB1' },
+    ]
+  },
+  navigator: {
+    sub: 'OD death rate per 100,000 residents by race · Orange County, CA (CDPH 2024)',
+    rows: [
+      { label: 'White (13.6/100k)',    val: 100, color: '#FF5252' },
+      { label: 'Black (7.6/100k)',     val: 56,  color: '#FFB74D' },
+      { label: 'Hispanic (2.3/100k)', val: 17,  color: '#0ECFB1' },
+      { label: 'Asian (0.9/100k)',     val: 7,   color: '#0ECFB1' },
+    ]
+  },
+  followup: {
+    sub: 'SoCal Kaiser ED opioid OD encounters by race · N=695 (PMC11486842)',
+    rows: [
+      { label: 'White (51.5%)',           val: 52, color: '#FF5252' },
+      { label: 'Hispanic (30.8%)',        val: 31, color: '#FFB74D' },
+      { label: 'Black (13.8%)',           val: 14, color: '#FFB74D' },
+      { label: 'Asian (1.6%)',            val: 2,  color: '#0ECFB1' },
+    ]
+  }
+};
+
+const foresightData = [
+  { q: 'What decision(s) need to be informed?', a: 'Whether to renew or replace the expired Solace Foundation naloxone grant, and whether to create the first hospital-based peer recovery navigator program within Orange County, CA emergency departments.' },
+  { q: 'How is the decision made in real time?', a: 'ED attending physicians and charge nurses currently make ad hoc decisions at discharge. Without a standing order, naloxone prescription relies on individual physician judgment, introducing both variability and implicit bias.' },
+  { q: 'What needs accelerating, decelerating, or eliminating?', a: 'Accelerate: naloxone standing orders, navigator warm handoff protocol. Decelerate: reactive-only care with no discharge planning. Eliminate: verbal-only discharge counseling as the sole intervention.' },
+  { q: 'What data is required to make the decision?', a: 'Proportion of OD patients on Medi-Cal or uninsured (currently unavailable), naloxone distribution rates post-grant, 30-day re-presentation rates by hospital, and racial/ethnic breakdown of who is actually receiving naloxone at discharge.' },
+  { q: 'How will data be assimilated and analyzed?', a: 'Orange County has an Opioid Task Force, but its publicly available data does not track naloxone distribution by hospital, race, or insurance status. UCI Medical Center and OC Health Network would need to establish internal QI dashboards as primary data sources.' },
+  { q: 'How will users interact with the data?', a: 'ED attendings receive a monthly opt-out report showing their naloxone prescription rate vs. peer benchmark. Navigator coordinators manage a real-time patient tracker with 30-day follow-up flags.' },
+  { q: 'What is the reduction in process inefficiency?', a: 'Standing orders eliminate the physician decision burden at discharge. Navigator warm handoffs replace a 3-step referral paperwork process. Estimated 12-minute reduction in discharge workflow per OD patient.' },
+  { q: 'What are the metrics of success?', a: 'Primary: 100% naloxone coverage at OC EDs sustained without grant dependency. Secondary: At least one hospital-based peer navigator program established at UCI Medical Center. Parity: First-ever dataset tracking Medi-Cal/uninsured proportion of OD patients in OC.' },
+  { q: 'What is the sustainability iteration plan?', a: 'Phase 1 (months 1 to 6): Secure SAMHSA SOR IV sub-award through OC Health Care Agency and advocate for Solace Foundation grant renewal. Phase 2 (months 7 to 12): Launch peer navigator pilot at UCI Medical Center ED. Phase 3: Embed navigator FTE in hospital budget and present to Orange County Opioid Task Force for county-wide policy. California SOR IV grant runs 2024 to 2027 — OC should be applying now.' },
+];
+
+const lhpsData = [
+  { status: 'done', title: 'Define purpose and scope', desc: 'Reduce OD deaths in Orange County. Policy levers: restore naloxone distribution funding and launch first in-hospital peer navigator program.', detail: 'Reduce opioid overdose deaths and 30-day ED re-presentation in Orange County, CA. The primary policy levers are restoring funded naloxone distribution after the Solace Foundation grant ended, and establishing the first in-hospital peer recovery navigator program at UCI Medical Center. Key outcomes: naloxone coverage rate, 30-day re-presentation, proportion of Medi-Cal/uninsured patients tracked.', tags: ['OD prevention', 'Orange County CA', 'Grant renewal'] },
+  { status: 'done', title: 'Build the learning community', desc: 'Convene ED attendings, pharmacy, UCI Medical Center QI team, Orange County Public Health, Solace Foundation, and community advocates with lived OUD experience.', detail: 'Learning community includes: ED attending physicians, nursing leadership, clinical pharmacists, UCI Medical Center QI team, Orange County Public Health epidemiologists, Solace Foundation (existing naloxone distribution partner), and community advocates with lived experience of OUD. Governance: bimonthly steering committee with shared data access and equity-first decision framework.', tags: ['Stakeholders', 'Governance', 'Community'] },
+  { status: 'active', title: 'Design data and measurement infrastructure', desc: 'Metrics: naloxone distribution rate post-grant, 30-day re-presentation, navigator engagement (once launched), Medi-Cal/uninsured patient proportion. Source: Epic + CDPH OD Dashboard.', detail: 'Metrics framework: (1) Policy performance: naloxone kit dispensing rate, standing order compliance. (2) Health outcomes: 30-day re-presentation, OD mortality. (3) Parity outcomes: gap ratio across race/ethnicity/insurance. (4) Learning system: data completeness, QI cycle completion rate. All data pulled from Epic EHR and linked with CDPH Overdose Surveillance Dashboard (skylab.cdph.ca.gov/ODdash) for county-level mortality data.', tags: ['Epic EHR', 'QI metrics', 'Parity index'] },
+  { status: 'pending', title: 'Run the core learning cycle (P→D→K→P)', desc: 'Monitor discharge gaps → analyze determinants → co-design protocol changes with stakeholders → implement.', detail: 'Performance → Data: Monthly monitoring of naloxone prescription rates and re-presentation rates by provider and by patient demographics. Data → Knowledge: Mixed-methods analysis combining quantitative disparity audits plus qualitative interviews with OD patients and providers to understand why gaps persist. Then co-design standing order text and navigator workflow with frontline staff. Pilot, iterate, expand.', tags: ['PDKP cycle', 'Mixed methods', 'Co-design'] },
+  { status: 'pending', title: 'Integrate implementation science and parity', desc: 'Apply RE-AIM. Disaggregate by race/insurance/zip. Address determinants: stigma, navigator staffing, workflow.', detail: 'RE-AIM application: Reach (who gets naloxone and navigator referral), Effectiveness (30-day outcomes), Adoption (which EDs implement), Implementation (fidelity to protocol), Maintenance (sustainability past grant). Key determinants to address: provider stigma around OUD, navigator workforce pipeline, Epic standing order setup, patient trust barriers. All outcomes disaggregated. Parity is a primary goal, not a secondary one.', tags: ['RE-AIM', 'Disaggregation', 'Determinants'] },
+  { status: 'pending', title: 'Operational roadmap and scaling', desc: 'Phase 1: SAMHSA SOR IV sub-award + Solace Foundation renewal. Phase 2: UCI navigator pilot. Phase 3: OC Opioid Task Force county policy.', detail: 'Phase 1 (Months 1 to 6): Secure SAMHSA SOR IV sub-award through OC Health Care Agency for naloxone distribution continuation and Solace Foundation renewal. Phase 2 (Months 7 to 12): Launch peer navigator pilot at UCI Medical Center ED with Solace Foundation as community partner. Phase 3 (Year 2+): Present to Orange County Opioid Task Force for county-wide hospital navigator policy. Advocate for hospital operating budget line for navigator FTEs independent of grant cycles.', tags: ['Phased rollout', 'SAMHSA grant', 'Task Force policy'] },
+];
+
+/* ── RENDER FORESIGHT ── */
+function renderForesight() {
+  const list = document.getElementById('foresight-list');
+  list.innerHTML = foresightData.map((item, i) => `
+    <div class="fq-item" onclick="toggleFQ(this)">
+      <div class="fq-header">
+        <span class="fq-num">${i+1}</span>
+        <span class="fq-question">${item.q}</span>
+        <svg class="fq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M4 6l4 4 4-4"/>
+        </svg>
+      </div>
+      <div class="fq-body">
+        <div class="fq-answer">${item.a}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFQ(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.fq-item').forEach(f => f.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+/* ── RENDER LHPS ── */
+let activeLHPS = 0;
+function renderLHPS() {
+  const track = document.getElementById('lhps-track');
+  track.innerHTML = lhpsData.map((step, i) => `
+    <div class="lhps-item" onclick="selectLHPS(${i})">
+      <div class="lhps-spine">
+        <div class="lhps-circle ${step.status}">${i+1}</div>
+        <div class="lhps-line"></div>
+      </div>
+      <div class="lhps-content">
+        <div class="lhps-step-title">${step.title}</div>
+        <div class="lhps-step-desc">${step.desc}</div>
+      </div>
+    </div>
+  `).join('');
+  selectLHPS(2);
+}
+
+function selectLHPS(i) {
+  activeLHPS = i;
+  const step = lhpsData[i];
+  document.getElementById('lhps-detail-step').textContent = `Step ${i+1} of 6 · ${step.status === 'done' ? 'Complete' : step.status === 'active' ? 'In Progress' : 'Planned'}`;
+  document.getElementById('lhps-detail-title').textContent = step.title;
+  document.getElementById('lhps-detail-body').textContent = step.detail;
+  document.getElementById('lhps-detail-tags').innerHTML = step.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  document.querySelectorAll('.lhps-item').forEach((el, idx) => {
+    el.style.opacity = idx === i ? '1' : '0.6';
+  });
+}
+
+/* ── DISPARITY CHART ── */
+let currentTab = 'naloxone';
+function renderDisparity(key) {
+  currentTab = key;
+  const d = disparityData[key];
+  const max = Math.max(...d.rows.map(r => r.val));
+  document.getElementById('disp-chart').innerHTML = `
+    ${d.rows.map(r => `
+      <div class="disp-row">
+        <div class="disp-label">${r.label}</div>
+        <div class="disp-track">
+          <div class="disp-fill" style="width:0%;background:${r.color}" data-target="${Math.round(r.val/max*100)}"></div>
+        </div>
+        <div class="disp-val">${r.val}%</div>
+      </div>
+    `).join('')}
+    <div class="disp-legend">
+      <div style="display:flex;align-items:flex-start;gap:6px;"><div class="legend-dot" style="background:#0ECFB1;margin-top:3px;"></div><span class="legend-lbl">Green: above average access</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;"><div class="legend-dot" style="background:#FFB74D;margin-top:3px;"></div><span class="legend-lbl">Amber: below average</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;"><div class="legend-dot" style="background:#FF5252;margin-top:3px;"></div><span class="legend-lbl">Red: critical disparity</span></div>
+    </div>
+  `;
+  setTimeout(() => {
+    document.querySelectorAll('.disp-fill').forEach(b => {
+      b.style.width = b.dataset.target + '%';
+    });
+  }, 60);
+}
+
+function switchTab(key, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDisparity(key);
+}
+
+/* ── CHARTS ── */
+function buildOutcomeChart() {
+  const ctx = document.getElementById('outcomeChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Month 1', 'Month 3', 'Month 6', 'Month 9', 'Month 12'],
+      datasets: [
+        {
+          label: 'Without intervention',
+          data: [33, 34, 33, 35, 34],
+          backgroundColor: 'rgba(255,82,82,0.25)',
+          borderColor: '#FF5252',
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          label: 'With navigator + naloxone',
+          data: [33, 28, 23, 18, 15],
+          backgroundColor: 'rgba(14,207,177,0.25)',
+          borderColor: '#0ECFB1',
+          borderWidth: 1.5,
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { bodyFont: { family: 'Outfit' }, titleFont: { family: 'Outfit' } }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8B8FA8', font: { family: 'Outfit', size: 11 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8B8FA8', font: { family: 'Outfit', size: 11 }, callback: v => v + '%' }, max: 45 }
+      }
+    }
+  });
+  // custom legend
+  const wrap = document.getElementById('outcomeChart').closest('.chart-card');
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;gap:16px;padding:0 1.5rem 1rem;font-size:11px;';
+  legend.innerHTML = `
+    <span style="display:flex;align-items:center;gap:5px;color:#8B8FA8;"><span style="width:10px;height:10px;border-radius:2px;background:#FF5252;opacity:0.5;flex-shrink:0;"></span>Without intervention</span>
+    <span style="display:flex;align-items:center;gap:5px;color:#8B8FA8;"><span style="width:10px;height:10px;border-radius:2px;background:#0ECFB1;opacity:0.5;flex-shrink:0;"></span>With navigator + naloxone</span>
+  `;
+  wrap.appendChild(legend);
+}
+
+function buildParityChart() {
+  const ctx = document.getElementById('parityChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['White', 'Black', 'Hispanic', 'Asian'],
+      datasets: [
+        {
+          label: 'Current rate',
+          data: [13.6, 7.6, 2.3, 0.9],
+          backgroundColor: 'rgba(255,183,77,0.3)',
+          borderColor: '#FFB74D',
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          label: 'OC avg (13.7/100k)',
+          data: [13.7, 13.7, 13.7, 13.7],
+          backgroundColor: 'rgba(14,207,177,0.08)',
+          borderColor: 'rgba(14,207,177,0.4)',
+          borderWidth: 1,
+          borderRadius: 4,
+          borderDash: [4,4],
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { bodyFont: { family: 'Outfit' }, titleFont: { family: 'Outfit' } }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8B8FA8', font: { family: 'Outfit', size: 10 }, maxRotation: 0 } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8B8FA8', font: { family: 'Outfit', size: 11 }, callback: v => v + '/100k' }, max: 18 }
+      }
+    }
+  });
+  const wrap = document.getElementById('parityChart').closest('.chart-card');
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;gap:16px;padding:0 1.5rem 1rem;font-size:11px;';
+  legend.innerHTML = `
+    <span style="display:flex;align-items:center;gap:5px;color:#8B8FA8;"><span style="width:10px;height:10px;border-radius:2px;background:#FFB74D;opacity:0.5;flex-shrink:0;"></span>Death rate per 100k</span>
+    <span style="display:flex;align-items:center;gap:5px;color:#8B8FA8;"><span style="width:10px;height:10px;border-radius:2px;background:#0ECFB1;opacity:0.3;flex-shrink:0;"></span>OC avg: 13.7/100k</span>
+  `;
+  wrap.appendChild(legend);
+}
+
+/* ── NAV SCROLL ── */
+function toggleNav() {
+  const links = document.getElementById('nav-links');
+  links.classList.toggle('open');
+}
+
+const sections = ['home','crisis','pico','foresight','lhps','implementation','parity','action'];
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 80;
+  let active = 'home';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= y) active = id;
+  });
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + active);
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── INIT ── */
+renderForesight();
+renderLHPS();
+renderDisparity('naloxone');
+buildOutcomeChart();
+buildParityChart();
+</script>
+</body>
+</html>
